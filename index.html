@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' file:; style-src 'self' 'unsafe-inline' file:; img-src 'self' file:; media-src 'self' file:; connect-src 'none'">
+<title>光之神殿　失落密室 ｜ 地板試玩</title>
+<link rel="stylesheet" href="practice.css?v=20261217-16">
+<script defer src="registry.js"></script>
+<script defer src="game.js"></script>
+<script defer src="floor-snapshot.js"></script>
+<script defer src="practice.js?v=mirror-charge"></script>
+</head>
+<body>
+<header>
+    <h1><svg viewBox="-32 -32 64 64" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <circle r="22"/><circle r="17"/><path d="M0-32 5-6 30 0 5 6 0 32-5 6-30 0-5-6Z" fill="#947046"/>
+        <path d="M-18-18 18 18M18-18-18 18"/><path d="M0-11 7 0 0 11-7 0Z" fill="currentColor"/>
+    </svg>光之神殿<span>失落密室</span></h1>
+    <div class="tools">
+
+
+        <button id="sound" aria-pressed="false">開啟聲音</button>
+        <button id="pause">暫停</button>
+    </div>
+</header>
+<main>
+    <section class="console" aria-label="試玩控制">
+        <form id="settings">
+            <select id="room" aria-label="從指定關卡開始新場次"></select>
+            <select id="players" aria-label="更改人數並重新開始"></select>
+            <select id="layout" aria-label="切換地板並重新開始"><option value="16">400 格</option><option value="26" selected>560 格</option></select>
+            <button id="reset" type="button" title="保留題面，重玩本關" aria-label="保留題面，重玩本關">重玩</button>
+            <button id="fresh" type="button" title="從本關開新場次，重新出題" aria-label="從本關開新場次，重新出題">新局</button>
+        </form>
+        <div id="display"><p id="pending">正在準備神殿。如果畫面沒有出現，請確認本頁與專案的 Web Mobile 建置檔在同一份工作區。</p></div>
+        <div class="row">
+            <button id="action" class="primary">全員就位</button>
+            <button id="lock" aria-pressed="false">固定踩點</button>
+            <button id="clear" disabled>全部鬆開</button>
+            <output id="count">0 格</output>
+        </div>
+        <p class="hint" id="tip" aria-live="polite">點踩下方光陣，或用「全員就位」替所有隊員踩下起點。</p>
+
+    </section>
+    <section class="platform" aria-label="模擬場地">
+        <div class="board">
+            <div class="caption"><span>燈牆</span><b id="wall-action">看提示</b></div>
+            <canvas id="tiles" width="640" height="1040" tabindex="0" role="application" aria-label="上方為拍擊燈牆，下方為踩踏地板。方向鍵移動、空白鍵踩住、Enter 固定。" aria-describedby="cursor"></canvas>
+            <div class="caption bottom"><span>地板入口</span>
+                <label class="drift" title="每格固定色差，僅用於螢幕預覽"><input type="checkbox" id="drift">模擬色差</label>
+                <b id="geometry">16 × 16</b></div>
+            <output id="cursor" class="sr" aria-live="polite"></output>
+        </div>
+    </section>
+</main>
+<footer>
+        <details>
+            <summary>操作說明與快捷鍵</summary>
+            <p>點擊地板代表踩下，按住可充能。拖曳可以走過相鄰石板。燈牆上有白框的格子可用手拍。第 2 關拍牆上藍印讓白區變黃，五人以上左右各拍一印。第 4 關中毒後十秒內拍牆中央白格解毒。第 6 關拍牆面右側白格可重聽，第 7 關踩黃幣加分，只有地板紅格會扣命。第 9 關每趟先踩青格，火帶啟動後再踩亮藍終點。第 10 關亮藍時取晶，鐘響後回綠島。按住綠格或用「固定踩點」站穩到全紅結束。全隊生命與進度顯示在 HUD。支援多點觸控。</p>
+            <p>第 12 關衝擊時按住綠格 2 秒。第 14 關等紅框移動，穿過白色缺口再踩藍格。第 15 關按住金格半秒，再回到綠島守到退潮。5 人以上可用「固定踩點」同時守兩座島。</p>
+            <p>要同時踩多處，開啟「固定踩點」或按住 Shift 點選。再點一下即可鬆開。也可以聚焦棋盤，用方向鍵移動、空白鍵按住，按 Enter 固定或鬆開。</p>
+            <p>勾選「模擬色差」會在螢幕上為每格的紅、綠、藍分別套用固定偏差，增益最多 ±15%，偏移最多 ±8 階。可暫停比較同一畫面。實際色差仍需在場地確認。</p>
+            <p>換關、人數或版型會開新場次。「重玩」保留同一題面。「新局」重新出題，可練習判讀不同星橋。此頁只在本機執行，沒有連接設備或傳送成績。</p>
+        </details>
+
+</footer>
+</body>
+</html>
