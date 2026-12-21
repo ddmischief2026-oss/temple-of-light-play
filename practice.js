@@ -143,26 +143,29 @@
         lastCells = null;
     }
     function clear() {
+        drags.clear();
         for (const key of Array.from(pointers.keys())) move(key);
         for (const tile of holds.values()) send(tile, 'up');
         holds.clear();
         lastCells = null;
     }
+    const drags = new Set();
     board.onpointerdown = e => {
         if (e.button !== 0 || paused || ended()) return;
         unlock();
         const tile = point(e.clientX, e.clientY);
         if (pinned || e.shiftKey || holds.has(tile?.tileId)) pin(tile);
         else {
+            drags.add(e.pointerId);
             board.setPointerCapture(e.pointerId);
             move(e.pointerId, tile);
         }
         render();
     };
     board.onpointermove = e => {
-        if (board.hasPointerCapture(e.pointerId)) move(e.pointerId, point(e.clientX, e.clientY));
+        if (drags.has(e.pointerId) && board.hasPointerCapture(e.pointerId)) move(e.pointerId, point(e.clientX, e.clientY));
     };
-    board.onlostpointercapture = board.onpointerup = board.onpointercancel = e => move(e.pointerId);
+    board.onlostpointercapture = board.onpointerup = board.onpointercancel = e => { drags.delete(e.pointerId); move(e.pointerId); };
     board.oncontextmenu = e => e.preventDefault();
     board.onkeydown = e => {
         if (!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight',' ','Enter'].includes(e.key) || paused || ended()) return;
@@ -237,7 +240,7 @@
             }
             context.fillStyle = r + g + b ? `rgb(${r},${g},${b})` : '#102126';
             context.fillRect(x + 2, y + 2, 36, 36);
-            if (live && room.value === 'tol-03' && (c.role === 'powered' || c.role === 'station' || c.role === 'target' || (c.role === 'wall' && c.label))) {
+            if (live && room.value === 'tol-03' && c.column < depth && (c.role === 'powered' || c.role === 'station' || c.role === 'target')) {
                 context.fillStyle = 0.299 * r + 0.587 * g + 0.114 * b > 128 ? '#101b28' : '#ffffff';
                 context.fillText(c.label, x + 20, y + 21, 32);
             }
@@ -245,7 +248,7 @@
                 context.strokeStyle = '#fff8dd';
                 context.lineWidth = 3;
                 context.strokeRect(x + 4, y + 4, 32, 32);
-                if (c.label === '結算' || c.label === '解' || c.label === '查' || room.value === 'tol-03') {
+                if (!['tol-03', 'tol-serpent'].includes(room.value) && ['結算', '解', '查'].includes(c.label)) {
                     context.fillStyle = '#131731';
                     context.fillText(c.label, x + 20, y + 21);
                 }

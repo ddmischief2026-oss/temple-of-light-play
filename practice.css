@@ -99,3 +99,6 @@ canvas {
     button,select { padding-inline:4px; font-size:12px }
     #count { display:none }
 }
+
+.tools a.guide { display:inline-block; color:var(--gold); white-space:nowrap; margin:0 }
+@media(max-width:520px){header{flex-wrap:wrap;padding:8px 0}.tools{flex-wrap:wrap}}
