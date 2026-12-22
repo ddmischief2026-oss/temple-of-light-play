@@ -225,7 +225,7 @@
         const live = !paused && view.status === 'running';
         const pad = !paused && (live && room.value === 'tol-02' && view.cells.find(c => c.role === 'wall-hit' && c.label === '印')
             || view.cells.find(c => c.role === 'wall-hit' && (live || c.label === '結算')));
-        setText(query('wall-action'), puzzleRooms.has(room.value) ? '' : live && room.value === 'tol-05' ? '紅光同步' : !pad ? '看提示'
+        setText(query('wall-action'), puzzleRooms.has(room.value) ? '' : live && room.value === 'tol-05' ? '紅光同步' : ['tol-11','tol-embers','tol-relight','tol-stardust'].includes(room.value) && live ? '拍藍點，避紅光' : room.value === 'tol-serpent' ? (pad?.label === '解' ? '拍中央白格解毒' : pad ? '拍呼吸白格搶珠' : '') : !pad ? '看提示'
             : room.value === 'tol-02' && pad.label === '印' ? '拍藍印，白區變黃' : room.value === 'tol-01' ? '拍亮起的藍印' : pad.label === '結算' ? '拍紫印帶分離場' : pad.label === '解' ? '拍中央白格解毒' : '拍白框內亮格');
         const simulate = drift.checked;
         for (const c of view.cells) {
@@ -240,10 +240,6 @@
             }
             context.fillStyle = r + g + b ? `rgb(${r},${g},${b})` : '#102126';
             context.fillRect(x + 2, y + 2, 36, 36);
-            if (live && room.value === 'tol-03' && c.column < depth && (c.role === 'powered' || c.role === 'station' || c.role === 'target')) {
-                context.fillStyle = 0.299 * r + 0.587 * g + 0.114 * b > 128 ? '#101b28' : '#ffffff';
-                context.fillText(c.label, x + 20, y + 21, 32);
-            }
             if (pad && c.role === 'wall-hit') {
                 context.strokeStyle = '#fff8dd';
                 context.lineWidth = 3;
